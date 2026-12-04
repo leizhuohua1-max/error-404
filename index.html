@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#292719">
+    <title>The Nap Index — Letter from the Yellow Room</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main id="exhibition" aria-label="The Nap Index immersive exhibition">
+      <canvas id="scene" aria-label="First-person exhibition scene"></canvas>
+
+      <section class="intro" id="intro">
+        <div class="intro__eyebrow"><span class="status-dot"></span> A recurring indoor dream</div>
+        <h1>THE NAP <span>INDEX</span></h1>
+        <p class="intro__sub">THE NAP INDEX · ENTRY 001</p>
+        <p class="intro__copy">You've been here before.<br>You just can't remember when.</p>
+        <button class="enter-button" id="enter-button" type="button">
+          <span>Enter the Exhibition</span><span class="enter-button__arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="text-button" id="intro-help" type="button">How to Explore <span>＋</span></button>
+        <div class="intro__foot"><span>Dream Record 001</span><span>Exit not recorded</span></div>
+      </section>
+
+      <div class="hud" id="hud" hidden>
+        <header class="hud__top">
+          <div class="wordmark">THE NAP INDEX <span>/</span> ENTRY 001</div>
+          <div class="room-label"><i></i><span id="room-name">Yellow Room · Entrance</span><span class="room-label__index" id="room-index">01 — 02</span></div>
+          <button class="help-button" id="help-button" type="button" aria-label="Open exhibition guide">?</button>
+        </header>
+        <div class="reticle" aria-hidden="true"><i></i><b></b></div>
+        <div class="room-caption" id="room-caption"><span>01 / YELLOW ROOMS</span><p>Every door opens into another familiar room.</p></div>
+        <div class="space-readout"><span id="space-label">Yellow Rooms · 01</span><i aria-hidden="true"></i></div>
+        <div class="hud__bottom">
+          <div class="key-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div>
+          <div class="door-hint" id="path-hint"><span class="door-hint__line"></span>Follow the faded wallpaper to find the corridor</div>
+          <div class="key-hint" id="interact-hint"><kbd>E</kbd><span id="interaction-label">Interact when nearby</span></div>
+          <button class="fullscreen-button" id="fullscreen-button" type="button"><kbd>F</kbd><span>Presentation Mode</span></button>
+        </div>
+        <div class="reticle-note" id="reticle-note">WASD to move · Drag to look</div>
+      </div>
+
+      <div class="help-overlay" id="help-overlay" hidden>
+        <section class="help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <button class="help-card__close" id="close-help" type="button" aria-label="Close exhibition guide">×</button>
+          <div class="intro__eyebrow"><span class="status-dot"></span> Exhibition Guide</div>
+          <h2 id="help-title">Step into a dream you cannot wake from.</h2>
+          <p>Find the puppet in the first Yellow Room and listen to it. On the failed page, press SPACE five times. The sixth press starts a flood of error windows; keep pressing SPACE until the screen is covered, then press once more to reveal a face. Click it to get the key for the corridor door. Beyond it lies another room just like this one. The lights may flicker or briefly fail, and random sounds trigger rapid flashes from corresponding lights. Every ten seconds, a deep tone switches all the lights on together until it fades.</p>
+          <div class="help-list">
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move forward, left, back, and right</span></div>
+            <div><span class="mouse-icon">↔</span><span>Drag the mouse to look around</span></div>
+            <div><kbd>E</kbd><span>Talk to the puppet or use the key near a door; otherwise toggle the flashlight</span></div>
+            <div><kbd>1</kbd><span>Open or close this guide</span></div>
+            <div><kbd>2</kbd><span>Show or hide the exhibition HUD</span></div>
+            <div><kbd>F</kbd><span>Enter or exit presentation mode</span></div>
+            <div><kbd>Esc</kbd><span>Exit presentation mode, close the guide, or release the mouse</span></div>
+          </div>
+          <button class="enter-button enter-button--small" id="close-help-cta" type="button"><span>Continue Exploring</span><span class="enter-button__arrow">↗</span></button>
+        </section>
+      </div>
+      <div class="puppet-overlay" id="puppet-overlay" hidden>
+        <section class="puppet-card" role="dialog" aria-modal="true" aria-labelledby="puppet-title">
+          <button class="puppet-card__close" id="puppet-close" type="button" aria-label="Close dialogue">×</button>
+          <div class="puppet-talk" id="puppet-talk">
+            <div class="intro__eyebrow"><span class="status-dot"></span> Yellow Room 01 · The Puppet</div>
+            <h2 id="puppet-title">It holds a small key in its hand.</h2>
+            <p class="puppet-quote">“You can step on me and I won’t feel a thing. When you leave, I stay where I am.”</p>
+            <p class="puppet-copy">The puppet’s eyes do not move. A light on the wall suddenly dims.</p>
+            <button class="enter-button enter-button--small" id="puppet-continue" type="button"><span>Listen Closer</span><span class="enter-button__arrow">↗</span></button>
+          </div>
+          <section class="network-error" id="network-error" hidden aria-labelledby="network-title">
+            <header class="network-browser">
+              <div class="network-toolbar">
+                <div class="network-browser-controls">
+                  <button type="button" aria-label="Go back" disabled>‹</button>
+                  <button type="button" aria-label="Go forward" disabled>›</button>
+                  <button id="retry-connection" type="button" aria-label="Reload page (Space)" title="Press Space to reload">↻</button>
+                </div>
+                <div class="network-address"><span>http://localhost:4173/</span></div>
+                <div class="network-browser-actions" aria-hidden="true"><span>▣</span><span>▱</span><span>⋯</span></div>
+              </div>
+            </header>
+            <div class="network-error__body" id="network-error-content">
+              <svg class="network-error__icon" viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="15"></circle>
+                <path d="M3.5 18h29M18 3c4 4 6 9 6 15s-2 11-6 15c-4-4-6-9-6-15s2-11 6-15Z"></path>
+                <path d="M6.5 9.5h23M6.5 26.5h23"></path>
+              </svg>
+              <h2 id="network-title">Failed to Load Page</h2>
+              <p class="network-error__code">ERR_CONNECTION_REFUSED (-102)</p>
+              <p class="network-error__url"><strong>URL:</strong> <code>http://localhost:4173/</code></p>
+              <p class="network-error__hint">Press SPACE to reload</p>
+            </div>
+            <div class="troll-stage" id="troll-stage" hidden>
+              <button class="troll-avatar" id="troll-avatar" type="button" aria-label="Click the TrollFace to claim the key">
+                <img src="./assets/images/trollface.jpg" alt="TrollFace">
+                <span>Heh. Go on. Hit me.</span>
+              </button>
+            </div>
+            <div class="retro-error-stack" id="retro-error-stack" aria-live="off"></div>
+            <p class="error-sequence-hint" id="error-sequence-hint" hidden></p>
+          </section>
+        </section>
+      </div>
+      <div class="vignette" aria-hidden="true"></div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
